@@ -4,11 +4,13 @@
 #   bash setup-wandb.sh             # once per account and repository
 #   sbatch jobs/submission.sh
 # The lab's one reservation job per group is jobs/interactive.sh.
-#SBATCH --job-name=brats-baseline
+#SBATCH --job-name=brats-submission
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
+
+# original --time was set to 12h
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit this script with sbatch from your repository root}"
