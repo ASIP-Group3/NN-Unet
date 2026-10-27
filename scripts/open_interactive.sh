@@ -17,7 +17,7 @@ squeue -j "$job_id"
 # wait until job is ready
 while :; do
     state=$(qstat -f "$job_id" 2>/dev/null |
-            awk -F ' = ' '/job_state/ {print $2; exit}')
+            awk -F ' = ' '/Job_State/ {print $2; exit}')
 
     [[ "$state" == "R" ]] && break
     [[ -z "$state" ]] && {
