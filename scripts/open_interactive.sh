@@ -4,9 +4,6 @@
 
 CLUSTER="donphan"
 
-echo module swap cluster/$CLUSTER
-exit
-
 # swap cluster
 module swap cluster/$CLUSTER
 
