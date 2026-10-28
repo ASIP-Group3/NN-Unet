@@ -5,16 +5,27 @@
 CLUSTER="donphan"
 
 # swap cluster
-module swap cluster/$CLUSTER
+echo "Moving to $CLUSTER."
+module swap cluster/$CLUSTER > /dev/null 2>&1
 
 # create job
+echo "Creating job."
 job_id=$(sbatch --parsable jobs/interactive-donphan.sh)
 job_id="${job_id%%;*}"
 
+# exit trap
+cleanup() {
+  echo "Ending the job."
+  scancel "$job_id"
+}
+trap cleanup EXIT
+
 # queue job
-squeue -j "$job_id"
+echo "Queueing job."
+squeue -j "$job_id" > /dev/null
 
 # wait until job is ready
+echo "Waiting for the job to be ready..."
 while :; do
     state=$(qstat -f "$job_id" 2>/dev/null |
             awk -F ' = ' '/Job_State/ {print $2; exit}')
@@ -29,4 +40,6 @@ while :; do
 done
 
 # open interactive mode
+echo "Opening interactive mode."
 srun --jobid="$job_id" --overlap --pty bash -l
+
