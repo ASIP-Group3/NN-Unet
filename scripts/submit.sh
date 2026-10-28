@@ -4,7 +4,7 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="00-baseline-01"
+export RUN_NAME="01-augmentation-01"
 export MODEL="basic"
 export LOSS="baseline"
 export OPTIMIZER="adam"

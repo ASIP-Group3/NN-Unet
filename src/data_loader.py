@@ -9,6 +9,15 @@ from monai.transforms import (
     RandCropByPosNegLabeld,
     ScaleIntensityd,
     ToTensord,
+
+    # Data augmentations
+    RandAffined,
+    RandFlipd,
+    RandGaussianNoised,
+    RandGaussianSmoothd,
+    RandShiftIntensityd,
+    RandScaleIntensityd,
+    RandAdjustContrastd,
 )
 
 
@@ -17,7 +26,16 @@ DATA_CONFIG = {
     "label_classes": "0=background,1=edema,2=non_enhancing_tumor,3=enhancing_tumor",
     "data_normalization": "monai_scale_intensity_per_channel",
     "data_sampling": "monai_rand_crop_pos_neg_label",
-    "data_augmentations": "none (exercise: advanced_train_transforms)",
+    "data_augmentations": (
+        "RandAffined ( prob=0.3, rotate_range=(0.15, 0.15), scale_range=(0.1, 0.1), mode=(bilinear, nearest), padding_mode=border )"
+        "RandFlipd ( spatial_axis=0, prob=0.5 )"
+        "RandFlipd ( spatial_axis=1, prob=0.5 )"
+        "RandGaussianNoised ( prob=0.2, mean=0.0, std=0.01 )"
+        "RandGaussianSmoothd ( prob=0.2, sigma_x=(0.5, 1.0), sigma_y=(0.5, 1.0) )"
+        "RandShiftIntensityd ( offsets=0.1, prob=0.3 )"
+        "RandScaleIntensityd ( factors=0.1, prob=0.3 )"
+        "RandAdjustContrastd ( gamma=(0.7, 1.5), prob=0.3 )"
+    ),
 }
 
 
@@ -49,6 +67,7 @@ def advanced_train_transforms(patch_size, patches_per_case):
             keys=["image", "label"], label_key="label", spatial_size=patch_size,
             pos=1, neg=1, num_samples=patches_per_case,
         ),
+
         # STEP 1 — YOUR CODE HERE. The paper changes the shape and position
         # of training patches with rotation, scaling, and mirroring. Apply
         # each spatial change to the MRI and its mask together so they stay
@@ -56,6 +75,63 @@ def advanced_train_transforms(patch_size, patches_per_case):
         # It also varies MRI appearance with noise, blur, brightness,
         # contrast, and gamma. Apply intensity changes only to the image;
         # the mask must keep its class numbers.
+
+        # Apply the same spatial transformation to image and label.
+        RandAffined(
+            keys=["image", "label"],
+            prob=0.3,
+            rotate_range=(0.15, 0.15),
+            scale_range=(0.1, 0.1),
+            mode=("bilinear", "nearest"),
+            padding_mode="border",
+        ),
+
+        RandFlipd(
+            keys=["image", "label"],
+            spatial_axis=0,
+            prob=0.5,
+        ),
+
+        RandFlipd(
+            keys=["image", "label"],
+            spatial_axis=1,
+            prob=0.5,
+        ),
+
+        RandGaussianNoised(
+            keys=["image"],
+            prob=0.2,
+            mean=0.0,
+            std=0.01,
+        ),
+
+        RandGaussianSmoothd(
+            keys=["image"],
+            prob=0.2,
+            sigma_x=(0.5, 1.0),
+            sigma_y=(0.5, 1.0),
+        ),
+
+        # Brightness
+        RandShiftIntensityd(
+            keys=["image"],
+            offsets=0.1,
+            prob=0.3,
+        ),
+
+        # Contrast
+        RandScaleIntensityd(
+            keys=["image"],
+            factors=0.1,
+            prob=0.3,
+        ),
+
+        # Gamma
+        RandAdjustContrastd(
+            keys=["image"],
+            gamma=(0.7, 1.5),
+            prob=0.3,
+        ),
     ]
     steps.append(ToTensord(keys="image", dtype=torch.float32))
     steps.append(ToTensord(keys="label", dtype=torch.int64))
