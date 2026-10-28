@@ -9,6 +9,12 @@ from monai.transforms import (
     RandCropByPosNegLabeld,
     ScaleIntensityd,
     ToTensord,
+
+    # Data augmentations
+    RandFlipd,
+    RandAffined,
+    RandGaussianNoised,
+    RandAdjustContrastd,
 )
 
 
