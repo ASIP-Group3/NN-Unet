@@ -17,7 +17,7 @@ cd "${SLURM_SUBMIT_DIR:?Submit this script with sbatch from your repository root
 
 COURSE_INPUT=/data/gent/courses/2026/ASIP_E092841/input
 DATA_ROOT="$COURSE_INPUT/P2_nnUnet_data/Task01_BrainTumour"
-VENV_ROOT="$COURSE_INPUT/P2_venv/joltik"
+VENV_ROOT="$COURSE_INPUT/P2_venv/$CLUSTER"
 PYTORCH_MODULE=PyTorch/2.7.1-foss-2024a-CUDA-12.6.0
 
 # setup-wandb.sh stores the non-secret project name locally. An environment
