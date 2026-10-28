@@ -2,7 +2,7 @@
 
 # Script to submit current pipeline.
 
-CLUSTER="joltik"
+export CLUSTER="joltik"
 
 export RUN_NAME="00-baseline-01"
 export MODEL="basic"
