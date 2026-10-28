@@ -3,8 +3,19 @@
 # Script to submit current pipeline.
 
 CLUSTER="joltik"
-NAME="01-augmentation"
 
-module swap cluster/joltik
-RUN_NAME=$NAME sbatch jobs/submission.sh
-squeue -u "$USER"
+export RUN_NAME="00-baseline-01"
+export MODEL="basic"
+export LOSS="baseline"
+export OPTIMIZER="adam"
+export PATCH_SIZE="64,64,64"
+export BATCH_SIZE="2"
+export LEARNING_RATE="0.001"
+
+echo "Swapping to $CLUSTER."
+module swap cluster/$CLUSTER
+
+echo "Submitting job."
+sbatch jobs/submission.sh
+
+# squeue -u "$USER"
