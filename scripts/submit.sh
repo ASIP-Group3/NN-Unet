@@ -4,8 +4,8 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="01-augmentation-01"
-export MODEL="basic"
+export RUN_NAME="02-architecture-01"
+export MODEL="nnunet"
 export LOSS="baseline"
 export OPTIMIZER="adam"
 export PATCH_SIZE="64,64,64"
