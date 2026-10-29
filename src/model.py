@@ -60,6 +60,13 @@ class NNUNetBlock(nn.Module):
         # number of channels and the same image size. See pp. 16 and 24.
         self.layers = nn.Sequential(
             # Add the layers described above.
+            nn.Conv3d(in_channels, out_channels, kernel_size=3, stride=stride, padding=1),
+            nn.InstanceNorm3d(out_channels),
+            nn.LeakyReLU(negative_slope=0.01),
+            
+            nn.Conv3d(out_channels, out_channels, kernel_size=3, stride=1, padding=1),
+            nn.InstanceNorm3d(out_channels),
+            nn.LeakyReLU(negative_slope=0.01),
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
