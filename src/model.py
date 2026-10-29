@@ -9,7 +9,7 @@ from math import log2, floor
 
 
 MODEL_CONFIG = {"model": "basic_unet", "model_levels": 3, "convolutions_per_stage": 1, "model_normalization": "none"}
-NNUNET_MODEL_CONFIG = {"model": "nnunet_template", "convolutions_per_stage": 2, "model_normalization": "instance"}
+NNUNET_MODEL_CONFIG = {"model": "nnunet", "convolutions_per_stage": 2, "model_normalization": "instance"}
 
 
 class ConvBlock(nn.Module):
@@ -115,26 +115,24 @@ class NNUNet(nn.Module):
         # use loops. The paper specifies transposed-convolution upsampling
         # on pp. 16 and 24; BasicUNet shows how to join the skip features.
         # Finish with the four-class head and return one full-size prediction.
-        skip_connections = []
-        for i in range(self.depth + 1): 
-            x = self.encoder[i](x)
-            if i < self.depth:
-                skip_connections.append(x)
-                x = F.max_pool3d(x, 2)
-                
-        decoder_features = []
-        for i in range(self.depth - 1, -1, -1):
-            skip = skip_connections[i]
-            # Upsampling (Transposed Convolution)
-            x = self.up[self.depth - 1 - i](x)
-            # Concaténation le long de la dimension des canaux (dim=1)
+        skips = []
+
+        for encoder_block in self.encoder:
+            x = encoder_block(x)
+            skips.append(x)
+
+        # The deepest feature has no same-level decoder skip.
+        for upsample, decoder_block, skip in zip(
+            self.up,
+            self.decoder,
+            reversed(skips[:-1]),
+        ):
+            x = upsample(x)
             x = torch.cat([x, skip], dim=1)
-            # Blocs de convolution du décodeur
-            x = self.decoder[self.depth - 1 - i](x)
-            decoder_features.append(x)
-        out = self.head(x)
+            x = decoder_block(x)
+
+        return self.head(x)
             
         # STEP 3: later, use the half-size decoder features for a second
         # prediction during training. A normal call should still return
         # only the full-size prediction for sliding-window inference.
-        raise NotImplementedError("Complete the NNUNet forward pass in step 2")
