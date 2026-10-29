@@ -5,6 +5,7 @@ from __future__ import annotations
 import torch
 from torch import nn
 from torch.nn import functional as F
+from math import log2, floor
 
 
 MODEL_CONFIG = {"model": "basic_unet", "model_levels": 3, "convolutions_per_stage": 1, "model_normalization": "none"}
@@ -84,7 +85,9 @@ class NNUNet(nn.Module):
         # network deeper until another downsampling would leave fewer than
         # four voxels along an axis. Work out the number of halvings that
         # this patch allows, and use it instead of the fixed value below.
-        self.depth = 2  # placeholder: a 64 × 64 × 64 patch allows 4 steps
+        min_size = min(self.patch_size)
+        min_depth = int(floor(log2(min_size / 4)))
+        self.depth = min_depth
 
         channels = [min(base_channels * 2**level, 320) for level in range(self.depth + 1)]
         # Like BasicUNet, there is an encoder, decoder, and final class head.
