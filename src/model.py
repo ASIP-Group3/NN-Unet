@@ -115,6 +115,25 @@ class NNUNet(nn.Module):
         # use loops. The paper specifies transposed-convolution upsampling
         # on pp. 16 and 24; BasicUNet shows how to join the skip features.
         # Finish with the four-class head and return one full-size prediction.
+        skip_connections = []
+        for i in range(self.depth + 1): 
+            x = self.encoder[i](x)
+            if i < self.depth:
+                skip_connections.append(x)
+                x = F.max_pool3d(x, 2)
+                
+        decoder_features = []
+        for i in range(self.depth - 1, -1, -1):
+            skip = skip_connections[i]
+            # Upsampling (Transposed Convolution)
+            x = self.up[self.depth - 1 - i](x)
+            # Concaténation le long de la dimension des canaux (dim=1)
+            x = torch.cat([x, skip], dim=1)
+            # Blocs de convolution du décodeur
+            x = self.decoder[self.depth - 1 - i](x)
+            decoder_features.append(x)
+        out = self.head(x)
+            
         # STEP 3: later, use the half-size decoder features for a second
         # prediction during training. A normal call should still return
         # only the full-size prediction for sliding-window inference.
