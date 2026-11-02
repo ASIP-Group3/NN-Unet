@@ -131,9 +131,12 @@ class NNUNet(nn.Module):
         if self.depth > 1:
             self.aux_head = nn.Conv3d(channels[1], 4, kernel_size=1)
         else:
-            self.aux_head = nn.Conv3d(channels[0], 4, kernel_size=1)
+            self.aux_head = None
 
     def forward(self, x: torch.Tensor, return_aux: bool = False) -> torch.Tensor:
+        if return_aux and self.depth <= 1:
+                raise ValueError("Auxiliary output requires model depth > 1.")
+
         # STEP 2 — YOUR CODE HERE. Follow the journey through BasicUNet:
         # the encoder saves features at each image size, and the decoder
         # combines each enlarged feature map with the encoder features from
