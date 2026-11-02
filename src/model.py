@@ -124,6 +124,7 @@ class NNUNet(nn.Module):
             )
             self.decoder.append(NNUNetBlock(2 * channels[level], channels[level]))
         self.head = nn.Conv3d(channels[0], 4, kernel_size=1)
+
         # STEP 3 — YOUR CODE HERE. The paper adds a segmentation head at
         # intermediate decoder resolutions to help train deeper layers
         # (pp. 16–17). Add a head for the half-size decoder output here.
@@ -148,6 +149,7 @@ class NNUNet(nn.Module):
 
         # The deepest feature has no same-level decoder skip.
         aux_x = None
+
         for i, (upsample, decoder_block, skip) in enumerate(
             zip(
                 self.up,
@@ -158,12 +160,15 @@ class NNUNet(nn.Module):
             x = upsample(x)
             x = torch.cat([x, skip], dim=1)
             x = decoder_block(x)
+
             if i == 0:
                 aux_x = x
+
         # STEP 3: later, use the half-size decoder features for a second
         # prediction during training. A normal call should still return
         # only the full-size prediction for sliding-window inference.
         out = self.head(x)
+
         if return_aux and hasattr(self, 'aux_head') and self.aux_head is not None:
             aux_out = self.aux_head(aux_x)
             return out, aux_out
