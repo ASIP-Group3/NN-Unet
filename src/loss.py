@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import torch
 from torch.nn import functional as F
+from monai.losses import DiceCELoss
 
 
 LOSS_CONFIG = {"loss": "cross_entropy"}
@@ -21,4 +22,24 @@ def nnunet_loss(outputs: tuple[torch.Tensor, torch.Tensor], target: torch.Tensor
     # full-resolution prediction with the original label, then compare the
     # half-resolution prediction with a nearest-neighbor resized label.
     # Give the full-resolution loss twice the weight of the other loss.
-    raise NotImplementedError("Implement nnunet_loss in step 3")
+    output_full, output_half = outputs
+
+    # combined loss function
+    dice_ce = DiceCELoss(
+        to_onehot_y = True, # one-hot encode labels
+        softmax = True, # converts outputs into probabilities
+        lambda_dice = 0.5,
+        lambda_ce = 0.5,
+    )
+
+    # target mask for output_half
+    target_half = F.interpolate(
+        target.float(),
+        size = output_half.shape[2:],
+        mode = "nearest"
+    ).long()
+
+    # calculate loss
+    loss_full = dice_ce(output_full, target.long())
+    loss_half = dice_ce(output_half, target_half.long())
+    return (loss_full + 0.5*loss_half) / 1.5
