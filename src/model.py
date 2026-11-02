@@ -169,7 +169,7 @@ class NNUNet(nn.Module):
         # only the full-size prediction for sliding-window inference.
         out = self.head(x)
 
-        if return_aux and hasattr(self, 'aux_head') and self.aux_head is not None:
+        if return_aux:
             aux_out = self.aux_head(aux_x)
             return out, aux_out
 
