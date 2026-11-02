@@ -133,7 +133,7 @@ class NNUNet(nn.Module):
         else:
             self.aux_head = None
 
-    def forward(self, x: torch.Tensor, return_aux: bool = False) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, return_aux: bool = False) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         if return_aux and self.depth <= 1:
                 raise ValueError("Auxiliary output requires model depth > 1.")
 
