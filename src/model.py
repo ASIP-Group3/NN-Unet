@@ -161,7 +161,7 @@ class NNUNet(nn.Module):
             x = torch.cat([x, skip], dim=1)
             x = decoder_block(x)
 
-            if i == 0:
+            if i == len(self.decoder) - 2:
                 aux_x = x
 
         # STEP 3: later, use the half-size decoder features for a second
@@ -172,6 +172,6 @@ class NNUNet(nn.Module):
         if return_aux and hasattr(self, 'aux_head') and self.aux_head is not None:
             aux_out = self.aux_head(aux_x)
             return out, aux_out
-        
+
         return out
 
