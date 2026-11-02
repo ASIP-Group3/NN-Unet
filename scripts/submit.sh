@@ -12,10 +12,11 @@ export LEARNING_RATE="0.01"
 export BATCH_SIZE="2"
 export PATCH_SIZE="64,64,64"
 
+MAIL_TYPE="END"
+MAIL_USER="Clement.Sinon@Ugent.be"
+
 echo "Swapping to $CLUSTER."
 module swap cluster/$CLUSTER
 
 echo "Submitting job."
-sbatch jobs/submission.sh
-
-# squeue -u "$USER"
+sbatch --mail-type="$MAIL_TYPE" --mail-user="$MAIL_USER" jobs/submission.sh
