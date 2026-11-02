@@ -4,13 +4,13 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="03-loss-01"
+export RUN_NAME="04-optimizer-01"
 export MODEL="nnunet"
 export LOSS="nnunet"
-export OPTIMIZER="adam"
-export PATCH_SIZE="64,64,64"
+export OPTIMIZER="nnunet"
+export LEARNING_RATE="0.01"
 export BATCH_SIZE="2"
-export LEARNING_RATE="0.001"
+export PATCH_SIZE="64,64,64"
 
 echo "Swapping to $CLUSTER."
 module swap cluster/$CLUSTER

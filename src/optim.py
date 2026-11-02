@@ -27,4 +27,22 @@ def build_nnunet_optimizer(
     # YOUR CODE HERE. Read pp. 16–19 and 24–26 of the paper. Create SGD
     # with Nesterov momentum, then a polynomial learning-rate scheduler.
     # Return both; main.py advances the scheduler after each epoch.
-    raise NotImplementedError("Implement build_nnunet_optimizer in step 4")
+
+    if epochs <= 0:
+        raise ValueError("epochs must be positive")
+
+    # logic for updating the weights
+    optimizer = torch.optim.SGD(
+        parameters,
+        lr = learning_rate,
+        momentum = 0.99,
+        nesterov = True,
+    )
+
+    # adaptive learning rate
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer,
+        lr_lambda = lambda epoch: max(0.0, 1 - epoch / epochs) ** 0.9,
+    )
+
+    return optimizer, scheduler
