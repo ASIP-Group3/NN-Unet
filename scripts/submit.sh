@@ -4,9 +4,9 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="02-architecture-01"
+export RUN_NAME="03-loss-01"
 export MODEL="nnunet"
-export LOSS="baseline"
+export LOSS="nnunet"
 export OPTIMIZER="adam"
 export PATCH_SIZE="64,64,64"
 export BATCH_SIZE="2"
