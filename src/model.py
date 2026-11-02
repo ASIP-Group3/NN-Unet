@@ -7,9 +7,17 @@ from torch import nn
 from torch.nn import functional as F
 from math import log2, floor
 
-
-MODEL_CONFIG = {"model": "basic_unet", "model_levels": 3, "convolutions_per_stage": 1, "model_normalization": "none"}
-NNUNET_MODEL_CONFIG = {"model": "nnunet", "convolutions_per_stage": 2, "model_normalization": "instance"}
+MODEL_CONFIG = {
+    "model": "basic_unet",
+    "model_levels": 3,
+    "convolutions_per_stage": 1,
+    "model_normalization": "none",
+}
+NNUNET_MODEL_CONFIG = {
+    "model": "nnunet",
+    "convolutions_per_stage": 2,
+    "model_normalization": "instance",
+}
 
 
 class ConvBlock(nn.Module):
@@ -41,9 +49,13 @@ class BasicUNet(nn.Module):
         skip1 = self.encoder1(x)
         skip2 = self.encoder2(F.max_pool3d(skip1, 2))
         bottom = self.bottleneck(F.max_pool3d(skip2, 2))
-        up2 = F.interpolate(bottom, size=skip2.shape[2:], mode="trilinear", align_corners=False)
+        up2 = F.interpolate(
+            bottom, size=skip2.shape[2:], mode="trilinear", align_corners=False
+        )
         dec2 = self.decoder2(torch.cat([up2, skip2], dim=1))
-        up1 = F.interpolate(dec2, size=skip1.shape[2:], mode="trilinear", align_corners=False)
+        up1 = F.interpolate(
+            dec2, size=skip1.shape[2:], mode="trilinear", align_corners=False
+        )
         return self.head(self.decoder1(torch.cat([up1, skip1], dim=1)))
 
 
@@ -61,10 +73,11 @@ class NNUNetBlock(nn.Module):
         # number of channels and the same image size. See pp. 16 and 24.
         self.layers = nn.Sequential(
             # Add the layers described above.
-            nn.Conv3d(in_channels, out_channels, kernel_size=3, stride=stride, padding=1),
+            nn.Conv3d(
+                in_channels, out_channels, kernel_size=3, stride=stride, padding=1
+            ),
             nn.InstanceNorm3d(out_channels),
             nn.LeakyReLU(negative_slope=0.01),
-            
             nn.Conv3d(out_channels, out_channels, kernel_size=3, stride=1, padding=1),
             nn.InstanceNorm3d(out_channels),
             nn.LeakyReLU(negative_slope=0.01),
@@ -77,7 +90,9 @@ class NNUNetBlock(nn.Module):
 class NNUNet(nn.Module):
     """Student template: use patch size to build a deeper U-Net."""
 
-    def __init__(self, patch_size: tuple[int, int, int], base_channels: int = 16) -> None:
+    def __init__(
+        self, patch_size: tuple[int, int, int], base_channels: int = 16
+    ) -> None:
         super().__init__()
         self.patch_size = patch_size
 
@@ -89,23 +104,33 @@ class NNUNet(nn.Module):
         min_depth = int(floor(log2(min_size / 4)))
         self.depth = min_depth
 
-        channels = [min(base_channels * 2**level, 320) for level in range(self.depth + 1)]
+        channels = [
+            min(base_channels * 2**level, 320) for level in range(self.depth + 1)
+        ]
         # Like BasicUNet, there is an encoder, decoder, and final class head.
         # The lists let the patch size decide how many levels are needed.
         self.encoder = nn.ModuleList()
         for level, out_channels in enumerate(channels):
             in_channels = 4 if level == 0 else channels[level - 1]
-            self.encoder.append(NNUNetBlock(in_channels, out_channels, stride=1 if level == 0 else 2))
+            self.encoder.append(
+                NNUNetBlock(in_channels, out_channels, stride=1 if level == 0 else 2)
+            )
 
         self.up = nn.ModuleList()
         self.decoder = nn.ModuleList()
         for level in range(self.depth - 1, -1, -1):
-            self.up.append(nn.ConvTranspose3d(channels[level + 1], channels[level], 2, stride=2))
+            self.up.append(
+                nn.ConvTranspose3d(channels[level + 1], channels[level], 2, stride=2)
+            )
             self.decoder.append(NNUNetBlock(2 * channels[level], channels[level]))
         self.head = nn.Conv3d(channels[0], 4, kernel_size=1)
         # STEP 3 — YOUR CODE HERE. The paper adds a segmentation head at
         # intermediate decoder resolutions to help train deeper layers
         # (pp. 16–17). Add a head for the half-size decoder output here.
+        if self.depth > 1:
+            self.aux_head = nn.Conv3d(channels[1], 4, kernel_size=1)
+        else:
+            self.aux_head = nn.Conv3d(channels[0], 4, kernel_size=1)
 
     def forward(self, x: torch.Tensor, return_aux: bool = False) -> torch.Tensor:
         # STEP 2 — YOUR CODE HERE. Follow the journey through BasicUNet:
@@ -122,17 +147,26 @@ class NNUNet(nn.Module):
             skips.append(x)
 
         # The deepest feature has no same-level decoder skip.
-        for upsample, decoder_block, skip in zip(
-            self.up,
-            self.decoder,
-            reversed(skips[:-1]),
+        aux_x = None
+        for i, (upsample, decoder_block, skip) in enumerate(
+            zip(
+                self.up,
+                self.decoder,
+                reversed(skips[:-1]),
+            )
         ):
             x = upsample(x)
             x = torch.cat([x, skip], dim=1)
             x = decoder_block(x)
-
-        return self.head(x)
-            
+            if i == 0:
+                aux_x = x
         # STEP 3: later, use the half-size decoder features for a second
         # prediction during training. A normal call should still return
         # only the full-size prediction for sliding-window inference.
+        out = self.head(x)
+        if return_aux and hasattr(self, 'aux_head') and self.aux_head is not None:
+            aux_out = self.aux_head(aux_x)
+            return out, aux_out
+        
+        return out
+
