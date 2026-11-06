@@ -4,13 +4,14 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="04-patch-128-batch-10"
+export RUN_NAME="05-mirroring"
 export MODEL="nnunet"
 export LOSS="nnunet"
 export OPTIMIZER="nnunet"
 export LEARNING_RATE="0.01"
 export BATCH_SIZE="10"
 export PATCH_SIZE="128,128,128"
+export TTA_MIRRORING=1
 
 MAIL_TYPE="END"
 MAIL_USER="Clement.Sinon@Ugent.be"
