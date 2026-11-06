@@ -34,6 +34,11 @@ source /etc/profile.d/modules.sh
 module load "$PYTORCH_MODULE"
 source "$VENV_ROOT/bin/activate"
 
+TTA_ARGS=()
+if [[ "${TTA_MIRRORING:-0}" == "1" ]]; then
+  TTA_ARGS+=(--tta-mirroring)
+fi
+
 python main.py \
   --data-root "$DATA_ROOT" \
   --wandb-project "$WANDB_PROJECT" \
@@ -48,4 +53,5 @@ python main.py \
   --patch-size "${PATCH_SIZE:-64,64,64}" \
   --patches-per-case 1 \
   --learning-rate "${LEARNING_RATE:-0.001}" \
-  --num-workers "${SLURM_CPUS_PER_TASK:-4}"
+  --num-workers "${SLURM_CPUS_PER_TASK:-4}" \
+  "${TTA_ARGS[@]}"

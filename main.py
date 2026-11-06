@@ -146,7 +146,11 @@ def run_training(args: argparse.Namespace) -> None:
     loss_config = NNUNET_LOSS_CONFIG if args.loss == "nnunet" else LOSS_CONFIG
     optim_config = NNUNET_OPTIM_CONFIG if args.optimizer == "nnunet" else OPTIM_CONFIG
     config.update({
-        **DATA_CONFIG, **model_config, **loss_config, **optim_config, "device": str(device),
+        **DATA_CONFIG, **model_config, **loss_config, **optim_config,
+        "test_time_augmentation": (
+            "all_3_spatial_axis_mirrors" if args.tta_mirroring else "none"
+        ),
+        "device": str(device),
         "model_levels": model.depth + 1 if args.model == "nnunet" else 3,
         "effective_batch_size": args.batch_size * args.patches_per_case,
         "model_parameters": sum(parameter.numel() for parameter in model.parameters()),
@@ -193,7 +197,10 @@ def run_training(args: argparse.Namespace) -> None:
                 "time/elapsed_seconds": time.monotonic() - started,
             }
             if epoch % args.val_interval == 0 or epoch == args.epochs:
-                scores, _ = evaluate(model, val_loader, device, args.patch_size, args.sw_batch_size)
+                scores, _ = evaluate(
+                    model, val_loader, device, args.patch_size, args.sw_batch_size,
+                    tta_mirroring=args.tta_mirroring,
+                )
                 metrics.update({f"val/dice_{name}": value for name, value in scores.items()})
                 if scores["mean"] > best_score:
                     best_score = scores["mean"]
@@ -212,7 +219,10 @@ def run_training(args: argparse.Namespace) -> None:
         final_scores = scores
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
         model.load_state_dict(checkpoint["model"])
-        best_scores, rows = evaluate(model, val_loader, device, args.patch_size, args.sw_batch_size)
+        best_scores, rows = evaluate(
+            model, val_loader, device, args.patch_size, args.sw_batch_size,
+            tta_mirroring=args.tta_mirroring,
+        )
         selected = {min(rows, key=lambda row: row["mean"])["case_id"], max(rows, key=lambda row: row["mean"])["case_id"]}
         lookup = {case["case_id"]: case for case in val_cases}
         table = wandb.Table(columns=["case_id", *CLASS_NAMES, "mean", "overlay"])
@@ -279,6 +289,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--val-interval", type=int, default=2)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--sw-batch-size", type=int, default=2)
+    parser.add_argument(
+        "--tta-mirroring", action="store_true",
+        help="Average predictions across all eight combinations of 3D axis mirroring during inference",
+    )
     parser.add_argument("--wandb-project", default="brats-nnunet-lab")
     parser.add_argument("--wandb-entity")
     parser.add_argument("--wandb-group")
