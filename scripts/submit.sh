@@ -2,7 +2,7 @@
 
 # Script to submit current pipeline.
 
-export CLUSTER="accelgor"
+export CLUSTER="joltik"
 
 export RUN_NAME="05-mirroring-batch-8"
 export MODEL="nnunet"
