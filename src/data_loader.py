@@ -80,8 +80,8 @@ def advanced_train_transforms(patch_size, patches_per_case):
         RandAffined(
             keys=["image", "label"],
             prob=0.3,
-            rotate_range=(0.15, 0.15),
-            scale_range=(0.1, 0.1),
+            rotate_range=(0.15, 0.15, 0.15),
+            scale_range=(0.1, 0.1, 0.1),
             mode=("bilinear", "nearest"),
             padding_mode="border",
         ),
