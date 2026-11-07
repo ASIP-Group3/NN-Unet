@@ -13,6 +13,8 @@ export BATCH_SIZE="8"
 export PATCH_SIZE="128,128,128"
 export TTA_MIRRORING=1
 
+export EPOCHS=100
+
 MAIL_TYPE="END"
 MAIL_USER="Clement.Sinon@Ugent.be"
 
