@@ -2,14 +2,14 @@
 
 # Script to submit current pipeline.
 
-export CLUSTER="joltik"
+export CLUSTER="accelgor"
 
-export RUN_NAME="05-mirroring"
+export RUN_NAME="05-mirroring-batch-8"
 export MODEL="nnunet"
 export LOSS="nnunet"
 export OPTIMIZER="nnunet"
 export LEARNING_RATE="0.01"
-export BATCH_SIZE="10"
+export BATCH_SIZE="8"
 export PATCH_SIZE="128,128,128"
 export TTA_MIRRORING=1
 
