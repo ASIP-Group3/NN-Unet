@@ -4,12 +4,12 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="05-mirroring-batch-8"
+export RUN_NAME="05-mirroring-batch-6"
 export MODEL="nnunet"
 export LOSS="nnunet"
 export OPTIMIZER="nnunet"
 export LEARNING_RATE="0.01"
-export BATCH_SIZE="8"
+export BATCH_SIZE="6"
 export PATCH_SIZE="128,128,128"
 export TTA_MIRRORING=1
 
