@@ -113,11 +113,13 @@ def run_training(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_set = CacheDataset(
         data=train_cases,
-        transform=advanced_train_transforms(args.patch_size, args.patches_per_case),
+        transform=advanced_train_transforms(
+            args.patch_size, args.patches_per_case, args.zscore_normalization,
+        ),
         cache_num=1, num_workers=0, progress=False,
     )
     val_set = CacheDataset(
-        data=val_cases, transform=val_transforms(),
+        data=val_cases, transform=val_transforms(args.zscore_normalization),
         cache_num=1, num_workers=0, progress=False,
     )
     loader_kwargs = {"num_workers": args.num_workers, "worker_init_fn": worker_seed}
@@ -147,6 +149,10 @@ def run_training(args: argparse.Namespace) -> None:
     optim_config = NNUNET_OPTIM_CONFIG if args.optimizer == "nnunet" else OPTIM_CONFIG
     config.update({
         **DATA_CONFIG, **model_config, **loss_config, **optim_config,
+        "data_normalization": (
+            "nonzero_voxel_per_case_channel_zscore"
+            if args.zscore_normalization else DATA_CONFIG["data_normalization"]
+        ),
         "test_time_augmentation": (
             "all_3_spatial_axis_mirrors" if args.tta_mirroring else "none"
         ),
@@ -292,6 +298,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--tta-mirroring", action="store_true",
         help="Average predictions across all eight combinations of 3D axis mirroring during inference",
+    )
+    parser.add_argument(
+        "--zscore-normalization", action="store_true",
+        help="Z-score each MRI channel per case using nonzero voxels; preserve zero background",
     )
     parser.add_argument("--wandb-project", default="brats-nnunet-lab")
     parser.add_argument("--wandb-entity")

@@ -4,14 +4,15 @@
 
 export CLUSTER="joltik"
 
-export RUN_NAME="05-mirroring-batch-6"
+export RUN_NAME="05-zscore-batch-8"
 export MODEL="nnunet"
 export LOSS="nnunet"
 export OPTIMIZER="nnunet"
 export LEARNING_RATE="0.01"
-export BATCH_SIZE="6"
+export BATCH_SIZE="8"
 export PATCH_SIZE="128,128,128"
-export TTA_MIRRORING=1
+export TTA_MIRRORING=0
+export MRI_ZSCORE_NORMALIZATION=1
 
 export EPOCHS=100
 

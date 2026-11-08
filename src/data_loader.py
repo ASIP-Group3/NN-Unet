@@ -5,6 +5,7 @@ from monai.transforms import (
     Compose,
     EnsureChannelFirstd,
     LoadImaged,
+    NormalizeIntensityd,
     Orientationd,
     RandCropByPosNegLabeld,
     ScaleIntensityd,
@@ -39,6 +40,17 @@ DATA_CONFIG = {
 }
 
 
+def _image_normalization(zscore_normalization):
+    """Choose the baseline scaling or per-volume MRI z-score transform."""
+    if zscore_normalization:
+        # MRI channels are normalized independently from their nonzero
+        # foreground voxels; zero-valued background stays zero.
+        return NormalizeIntensityd(
+            keys="image", nonzero=True, channel_wise=True,
+        )
+    return ScaleIntensityd(keys="image", channel_wise=True)
+
+
 def basic_train_transforms(patch_size, patches_per_case):
     """Load images and masks, then ask MONAI to sample training patches."""
     steps = [
@@ -56,13 +68,13 @@ def basic_train_transforms(patch_size, patches_per_case):
     return Compose(steps)
 
 
-def advanced_train_transforms(patch_size, patches_per_case):
+def advanced_train_transforms(patch_size, patches_per_case, zscore_normalization=False):
     """Copy the basic loader and add augmentations at YOUR CODE HERE."""
     steps = [
         LoadImaged(keys=["image", "label"]),
         EnsureChannelFirstd(keys=["image", "label"]),
         Orientationd(keys=["image", "label"], axcodes="RAS"),
-        ScaleIntensityd(keys="image", channel_wise=True),
+        _image_normalization(zscore_normalization),
         RandCropByPosNegLabeld(
             keys=["image", "label"], label_key="label", spatial_size=patch_size,
             pos=1, neg=1, num_samples=patches_per_case,
@@ -138,13 +150,13 @@ def advanced_train_transforms(patch_size, patches_per_case):
     return Compose(steps)
 
 
-def val_transforms():
+def val_transforms(zscore_normalization=False):
     """Load the full image for sliding-window validation; do not crop."""
     steps = [
         LoadImaged(keys=["image", "label"]),
         EnsureChannelFirstd(keys=["image", "label"]),
         Orientationd(keys=["image", "label"], axcodes="RAS"),
-        ScaleIntensityd(keys="image", channel_wise=True),
+        _image_normalization(zscore_normalization),
     ]
     steps.append(ToTensord(keys="image", dtype=torch.float32))
     steps.append(ToTensord(keys="label", dtype=torch.int64))

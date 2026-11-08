@@ -39,6 +39,11 @@ if [[ "${TTA_MIRRORING:-0}" == "1" ]]; then
   TTA_ARGS+=(--tta-mirroring)
 fi
 
+NORMALIZATION_ARGS=()
+if [[ "${MRI_ZSCORE_NORMALIZATION:-0}" == "1" ]]; then
+  NORMALIZATION_ARGS+=(--zscore-normalization)
+fi
+
 python main.py \
   --data-root "$DATA_ROOT" \
   --wandb-project "$WANDB_PROJECT" \
@@ -54,4 +59,5 @@ python main.py \
   --patches-per-case 1 \
   --learning-rate "${LEARNING_RATE:-0.001}" \
   --num-workers "${SLURM_CPUS_PER_TASK:-4}" \
-  "${TTA_ARGS[@]}"
+  "${TTA_ARGS[@]}" \
+  "${NORMALIZATION_ARGS[@]}"

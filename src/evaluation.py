@@ -68,7 +68,7 @@ def overlay_for_case(
     """Create one annotated MRI slice for a W&B Table."""
     import wandb
 
-    sample = val_transforms()(case)
+    sample = val_transforms(args.zscore_normalization)(case)
     image, label = sample["image"].numpy(), sample["label"].numpy()
     tensor = torch.from_numpy(image[None]).to(device)
     model.eval()
