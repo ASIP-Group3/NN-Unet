@@ -178,11 +178,43 @@
   \caption{Mean DICE values of SGD optimizer with Nesterov momentum, maximum patch and batch sizes versus previous ablations.}
 \end{figure}
 
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/04-comparison-patch.png"}
+  \caption{Mean DICE values of $64^3$ versus $128^3$ patch sizes.}
+\end{figure}
+
+\begin{figure}[H]
+  \begin{subfigure}{0.2\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-comparison-batch.png}
+  \end{subfigure}
+  \hfill
+
+  \begin{subfigure}{0.2\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-comparison-batch-edema.png}
+  \end{subfigure}
+  \hfill
+
+  \begin{subfigure}{0.2\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-comparison-batch-enhancing.png}
+  \end{subfigure}
+  \hfill
+
+  \begin{subfigure}{0.2\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-comparison-batch-nonenhancing.png}
+  \end{subfigure}
+
+  \caption{DICE values accross the different classes of the tested batch sizes, with patch size of $128^3$.}
+\end{figure}
+
 \section{Step 5}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/05-zscore.png"}
-  \caption{Mean DICE values of model using z-score normalization versus previous ablations..}
+  \caption{Mean DICE values of model using z-score normalization versus previous ablations.}
 \end{figure}
 
 
