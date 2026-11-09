@@ -152,6 +152,8 @@
 
 \section{Step 1}
 
+We added data augmentation, expecting stronger validation performance from more varied training data. The Dice curve remains close to the baseline, so this run shows no clear benefit. Augmentation alone was not enough to improve this pipeline significantly. This can due to the fact that the BraTS dataset is already large enough to train the model without augmentation.
+
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/01-augmentation.png"}
   \caption{Mean DICE values of data augmentation versus baseline ablations.}
@@ -174,6 +176,8 @@
 
 
 \section{Step 2}
+
+The two-block nnU-Net architecture complexifies the model, adding more convolutions and normalization steps. This increases the receptive field of the model. The validation Dice rises substantially over step 1. The new model performs much better, although it costs more memory and runtime as shown below.
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-architecture.png"}
@@ -198,6 +202,8 @@
 
 \section{Step 3}
 
+We replaced the baseline loss with Dice plus cross-entropy, with added half-resolution deep supervision. Validation Dice improves a little over the architecture run.
+
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/03-loss.png"}
   \caption{Mean DICE values of combined DICE loss and cross-entropy versus previous ablations.}
@@ -221,6 +227,12 @@
 
 
 \section{Step 4}
+
+We first changed to SGD with Nesterov momentum and polynomial decay, then separately compared patch and batch sizes. The optimizer-only curve is similar to step 3; the larger $128^3$ patch with batch size 8 gives a clearer gain, suggesting additional spatial context helped when memory allowed a larger effective batch. These comparisons keep the other settings fixed as described in the experiment plan.
+
+The patch size could not be doubled after $128^3$ as it'd become larger than the inputs.
+
+The runs started failing at batch sizes above 11. However, the performance degraded significantly above 8, as the model required more epochs to start learning certain classes as the batch size increased. We picked a batch size of 8, although 11 might have performed better on longer runs.
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/04-2-size.png"}
@@ -329,6 +341,10 @@
 
 
 \section{Step 5}
+
+We applied per-image, per-channel z-score normalization, which was expected to reduce variation between scans. Its validation Dice curve is the best one.
+
+Test-time mirroring was also implemented but is disabled, so it is not part of this comparison.
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/05-zscore.png"}
