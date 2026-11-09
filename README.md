@@ -267,11 +267,13 @@ Keep the validation split and seed fixed. Include the 50-epoch comparison and th
 
 **Step 5 hand-in note — fill this in before submitting:**
 
-- Idea and expected effect: _your answer_
-- File(s) and function(s) changed: _your answer_
-- Where we should look in the code: _your answer_
-- Step 5 W&B run name or link: _your answer_
-- Longer-run W&B link and final run choice, if applicable: _your answer_
+- Idea and expected effect: We implemented the paper's Z-score normalization. Instead of scaling intensities uniformly accross all images, we perform a per-image and per-channel normalization of the intensities. This should allow for more consistent performance accross images with different overall intensities.
+- File(s) and function(s) changed: `main.py` and `data_loader.py` (modified `advanced_train_transforms()` and `val_transforms()`, added `_image_normalization()`).
+- Where we should look in the code: At `_image_normalization()` in `data_loader.py`.
+- Step 5 W&B run name or link: `clement-sinon-ghent-university/asip-lab2/5bfymps0`
+- Longer-run W&B link and final run choice, if applicable: `clement-sinon-ghent-university/asip-lab2/p681lmd6`
+
+**Note:** We also implemented test-time mirroring of the images. That feature is still implemented in the code, but disabled via environment variables (see [scripts/submit.sh](scripts/submit.sh)).
 
 ## W&B Report and submission
 
