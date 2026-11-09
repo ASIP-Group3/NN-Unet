@@ -156,22 +156,18 @@ We added data augmentation, expecting stronger validation performance from more 
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/01-augmentation.png"}
-  \caption{Mean DICE values of data augmentation versus baseline ablations.}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/01-peakgpu.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/01-time.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/01-trainloss.png"}
-  \caption{}
 \end{figure}
 
 
@@ -181,23 +177,19 @@ The two-block nnU-Net architecture complexifies the model, adding more convoluti
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-architecture.png"}
-  \caption{Mean DICE values of model with nnU-Net two-block architecture versus previous ablations.}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-peakgpu.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-time.png"}
-  \caption{}
 \end{figure}
 
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-trainloss.png"}
-  \caption{}
 \end{figure}
 
 \section{Step 3}
@@ -206,23 +198,19 @@ We replaced the baseline loss with Dice plus cross-entropy, with added half-reso
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/03-loss.png"}
-  \caption{Mean DICE values of combined DICE loss and cross-entropy versus previous ablations.}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/03-peakgpu.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/03-time.png"}
-  \caption{}
 \end{figure}
 
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/03-trainloss.png"}
-  \caption{}
 \end{figure}
 
 
@@ -236,12 +224,10 @@ The runs started failing at batch sizes above 11. However, the performance degra
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/04-2-size.png"}
-  \caption{Mean DICE values of SGD optimizer with Nesterov momentum, maximum patch and batch sizes versus previous ablations.}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/04-comparison-patch.png"}
-  \caption{Mean DICE values of $64^3$ versus $128^3$ patch sizes.}
 \end{figure}
 
 \begin{figure*}[t]
@@ -265,7 +251,6 @@ The runs started failing at batch sizes above 11. However, the performance degra
     \centering
     \includegraphics[width=\linewidth]{img/04-comparison-batch-nonenhancing.png}
   \end{subfigure}
-  \caption{DICE values across the different classes of the tested batch sizes, with patch size of $128^3$.}
 \end{figure*}
 
 \begin{figure*}[t]
@@ -289,7 +274,6 @@ The runs started failing at batch sizes above 11. However, the performance degra
     \centering
     \includegraphics[width=\linewidth]{img/04-1-trainloss.png}
   \end{subfigure}
-  \caption{}
 \end{figure*}
 
 \begin{figure*}[t]
@@ -313,7 +297,6 @@ The runs started failing at batch sizes above 11. However, the performance degra
     \centering
     \includegraphics[width=\linewidth]{img/04-2-trainloss.png}
   \end{subfigure}
-  \caption{}
 \end{figure*}
 
 
@@ -334,7 +317,6 @@ The runs started failing at batch sizes above 11. However, the performance degra
     \centering
     \includegraphics[width=\linewidth]{img/04-3-trainloss.png}
   \end{subfigure}
-  \caption{}
 \end{figure*}
 
 
@@ -348,23 +330,35 @@ Test-time mirroring was also implemented but is disabled, so it is not part of t
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/05-zscore.png"}
-  \caption{Mean DICE values of model using z-score normalization versus previous ablations.}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/final-edema.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/final-enhancing.png"}
-  \caption{}
 \end{figure}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/final-nonenhancing.png"}
-  \caption{}
 \end{figure}
+
+
+
+\section{Longer runs}
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/long-dice.png"}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/long-peakgpu.png"}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/long-time.png"}
+\end{figure}
+
 
 
 
