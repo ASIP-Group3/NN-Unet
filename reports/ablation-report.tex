@@ -157,11 +157,43 @@
   \caption{Mean DICE values of data augmentation versus baseline ablations.}
 \end{figure}
 
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/01-peakgpu.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/01-time.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/01-trainloss.png"}
+  \caption{}
+\end{figure}
+
+
 \section{Step 2}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/02-architecture.png"}
   \caption{Mean DICE values of model with nnU-Net two-block architecture versus previous ablations.}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/02-peakgpu.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/02-time.png"}
+  \caption{}
+\end{figure}
+
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/02-trainloss.png"}
+  \caption{}
 \end{figure}
 
 \section{Step 3}
@@ -170,6 +202,23 @@
   \includegraphics[width=0.8\textwidth]{"img/03-loss.png"}
   \caption{Mean DICE values of combined DICE loss and cross-entropy versus previous ablations.}
 \end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/03-peakgpu.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/03-time.png"}
+  \caption{}
+\end{figure}
+
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/03-trainloss.png"}
+  \caption{}
+\end{figure}
+
 
 \section{Step 4}
 
@@ -207,12 +256,100 @@
   \caption{DICE values across the different classes of the tested batch sizes, with patch size of $128^3$.}
 \end{figure*}
 
+\begin{figure*}[t]
+  \centering
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-1-optimizer.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-1-peakgpu.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-1-time.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-1-trainloss.png}
+  \end{subfigure}
+  \caption{}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-2-size.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-2-peakgpu.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-2-time.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-2-trainloss.png}
+  \end{subfigure}
+  \caption{}
+\end{figure*}
+
+
+
+\begin{figure*}[t]
+  \centering
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-3-peakgpu.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-3-time.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.43\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/04-3-trainloss.png}
+  \end{subfigure}
+  \caption{}
+\end{figure*}
+
+
+
+
 \section{Step 5}
 
 \begin{figure}[H]
   \includegraphics[width=0.8\textwidth]{"img/05-zscore.png"}
   \caption{Mean DICE values of model using z-score normalization versus previous ablations.}
 \end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/final-edema.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/final-enhancing.png"}
+  \caption{}
+\end{figure}
+
+\begin{figure}[H]
+  \includegraphics[width=0.8\textwidth]{"img/final-nonenhancing.png"}
+  \caption{}
+\end{figure}
+
 
 
 
